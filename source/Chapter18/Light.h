@@ -2,6 +2,7 @@
 #include "Ray.h"
 
 class SceneObject;
+class Texture;
 
 class Light
 {
