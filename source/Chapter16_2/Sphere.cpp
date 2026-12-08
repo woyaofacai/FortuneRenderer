@@ -48,8 +48,8 @@ bool Sphere::Intersect(Ray ray, Intersection& isect) const
 	isect.t = t;
 
 	// 浮点误差可能使p.z/mRadius略微超出[-1, 1]，导致acosf返回NaN，需要clamp
-	float theta = std::acosf(glm::clamp(p.z / mRadius, -1.0f, 1.0f));
-	float phi = std::atan2f(p.y, p.x); // return [-pi, pi]
+	float theta = std::acos(glm::clamp(p.z / mRadius, -1.0f, 1.0f));
+	float phi = std::atan2(p.y, p.x); // return [-pi, pi]
 	if (phi < 0)
 		phi += 2 * PI;
 

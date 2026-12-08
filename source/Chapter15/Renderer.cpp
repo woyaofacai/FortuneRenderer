@@ -162,7 +162,7 @@ Color Renderer::GetRadiance(const Ray& ray, int depth, bool bPrevIsSpecular)
 			r.o = isect.position;
 			r.mint = 1e-3f;
 			Color Li = GetRadiance(r, depth + 1, pMaterial->IsSpecular());
-			Lo += brdf * Li * fabs(wi.z) / std::max(1e-5f, pdf);
+			Lo += brdf * Li * std::fabs(wi.z) / std::max(1e-5f, pdf);
 		}
 	}
 	
@@ -179,7 +179,7 @@ Color Renderer::GetRadiance(const Ray& ray, int depth, bool bPrevIsSpecular)
 			r.mint = 1e-3f;
 			
 			Color Li = GetRadiance(r, depth + 1, pMaterial->IsSpecular());
-			Lo += btdf * Li * fabs(wt.z);
+			Lo += btdf * Li * std::fabs(wt.z);
 		}
 	}
 

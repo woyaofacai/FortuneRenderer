@@ -9,28 +9,28 @@ Disk::Disk(SceneObject* pSceneObject, float radius)
 
 bool Disk::Intersect(Ray ray, Intersection& isect) const
 {
-	// ray×ªµ½Ô²ÅÌµÄ¾Ö²¿¿Õ¼ä£º
+	// ray×ªï¿½ï¿½Ô²ï¿½ÌµÄ¾Ö²ï¿½ï¿½Õ¼ä£º
 	Ray r = m_pSceneObject->GetWorldToObject() * ray;
 
 	// t 
-	if (fabs(r.d.z) < 1e-6f) // ÉäÏßÓëÔ²ÅÌËùÔÚÆ½ÃæÆ½ÐÐ£¬ÎÞ½»µã
+	if (fabs(r.d.z) < 1e-6f) // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ½ï¿½ï¿½Æ½ï¿½Ð£ï¿½ï¿½Þ½ï¿½ï¿½ï¿½
 		return false;
 
-	float t = -r.o.z / r.d.z; // Ô²ÅÌËùÔÚÆ½ÃæµÄz=0
+	float t = -r.o.z / r.d.z; // Ô²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ½ï¿½ï¿½ï¿½z=0
 
-	if (t < r.mint || t > r.maxt) // ½»µã²»ÔÚÉäÏßµÄÓÐÐ§·¶Î§ÄÚ
+	if (t < r.mint || t > r.maxt) // ï¿½ï¿½ï¿½ã²»ï¿½ï¿½ï¿½ï¿½ï¿½ßµï¿½ï¿½ï¿½Ð§ï¿½ï¿½Î§ï¿½ï¿½
 		return false;
 	
-	Vector3f p = r.o + t * r.d; // ½»µãÎ»ÖÃ£¨¾Ö²¿¿Õ¼ä£©
-	// ÅÐ¶Ï½»µãÊÇ·ñÔÚÔ²ÅÌÄÚ£º | p | <= radius
-	if (glm::dot(p, p) > mRadius * mRadius) // ½»µãÔÚÔ²ÅÌÍâ
+	Vector3f p = r.o + t * r.d; // ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã£ï¿½ï¿½Ö²ï¿½ï¿½Õ¼ä£©
+	// ï¿½Ð¶Ï½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½Ô²ï¿½ï¿½ï¿½Ú£ï¿½ | p | <= radius
+	if (glm::dot(p, p) > mRadius * mRadius) // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô²ï¿½ï¿½ï¿½ï¿½
 		return false;
 
-	isect.position = Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(p, 1.0f)); // ½»µãÎ»ÖÃ£¨ÊÀ½ç¿Õ¼ä£©
-	isect.normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(0, 0, 1, 0))); // Ô²ÅÌµÄ·¨Ïß£¨ÊÀ½ç¿Õ¼ä£©
+	isect.position = Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(p, 1.0f)); // ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ä£©
+	isect.normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(0, 0, 1, 0))); // Ô²ï¿½ÌµÄ·ï¿½ï¿½ß£ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ä£©
 	isect.t = t;
 	
-	float phi = std::atan2f(p.y, p.x);
+	float phi = std::atan2(p.y, p.x);
 	if (phi < 0)
 		phi += 2 * PI;
 
@@ -49,7 +49,7 @@ void Disk::Sample(Vector3f& p, Vector3f& normal, float& pdf) const
 	Vector2f p2 = UniformSampleDisk(mRadius);
 	p = Vector3f(p2.x, p2.y, 0);
 
-	// ×ª³ÉÊÀ½ç×ø±ê£º
+	// ×ªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ê£º
 	p = Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(p, 1.0f));
     normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(0, 0, 1, 0)));
     pdf = 1.0f / (PI * mRadius * mRadius);
