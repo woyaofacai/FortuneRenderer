@@ -1,5 +1,6 @@
 ﻿#include "Scene.h"
 #include "Octree.h"
+#include "Material.h"
 
 SceneObject* Scene::CreateSceneObject(const Vector3f& position, const Vector3f& euler, float scale)
 {
