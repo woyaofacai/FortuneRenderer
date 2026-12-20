@@ -92,6 +92,8 @@ sudo apt install -y \
 - <a href="https://www.bilibili.com/video/BV1czx16eEDJ" target="_blank" rel="noopener noreferrer">第 18 章 ：Cook-Torrance材质</a>
 - <a href="https://www.bilibili.com/video/BV1F7ss6NEH9" target="_blank" rel="noopener noreferrer">第 19 章 ：Mesh</a>
 - <a href="https://www.bilibili.com/video/BV1FJyrz2Ey8" target="_blank" rel="noopener noreferrer">第 20 章 ：八叉树</a>
+- <a href="https://www.bilibili.com/video/BV11PCgzaEzV" target="_blank" rel="noopener noreferrer">第 21 章 ：BVH</a>
+- <a href="https://www.bilibili.com/video/BV1AgmZzBEc9" target="_blank" rel="noopener noreferrer">第 22 章 ：环境光照</a>
 
 > 更多章节持续更新中，欢迎关注 UP 主 **发财学长** 的 B 站频道，及时获取最新课程更新。
 
