@@ -1,0 +1,200 @@
+<Scene>
+	<Camera>
+		<Position>0, 0.64, -2.58</Position>
+		<Target>0, 0.61, 3</Target>
+		<Up>0, 1, 0</Up>
+		<NearZ>0.1</NearZ>
+		<FarZ>1000</FarZ>
+		<Fov>45</Fov>
+	</Camera>
+	
+	<Materials>
+        <Material>
+            <Name>M_Lambert_Red</Name>
+            <Type>Lambert</Type>
+            <Albedo>1.0, 0.3, 0.3</Albedo>
+        </Material>
+        <Material>
+            <Name>M_Lambert_Blue</Name>
+            <Type>Lambert</Type>
+            <Albedo>0.3, 0.3, 1.0</Albedo>
+        </Material>
+        <Material>
+            <Name>M_Lambert_Gray</Name>
+            <Type>Lambert</Type>
+            <Albedo>0.8, 0.8, 0.8</Albedo>
+        </Material>
+		<Material>
+			<Name>M_Lambert_Cyan</Name>
+			<Type>Lambert</Type>
+			<Albedo>0.78, 0.75, 0.9</Albedo>
+		</Material>
+		<Material>
+			<Name>M_Metal_Sphere1</Name>
+			<Type>ConductorSpecular</Type>
+			<Eta>0.5, 0.5, 0.5</Eta>
+			<AbsorptionCoef>3, 2.5, 2.5</AbsorptionCoef>
+			<ReflectionColor>1, 1, 1</ReflectionColor>
+		</Material>
+		
+		<Material>
+			<Name>M_OrenNayar_Cement</Name>
+			<Type>OrenNayar</Type>
+			<Albedo>0.8, 0.8, 0.8</Albedo>
+			<AlbedoMap>painted_cement_albedo.png</AlbedoMap>
+			<Sigma>0.5</Sigma>
+			<NormalMap>painted_cement_normal.png</NormalMap>
+			<BumpScale>1</BumpScale>
+		</Material>
+		<Material>
+			<Name>M_OrenNayar_Wood</Name>
+			<Type>OrenNayar</Type>
+			<Albedo>1, 1, 1</Albedo>
+			<AlbedoMap>wood_albedo.png</AlbedoMap>
+			<Sigma>0.3</Sigma>
+			<NormalMap>wood_normal.png</NormalMap>
+			<BumpScale>2</BumpScale>
+		</Material>
+		<Material>
+			<Name>M_Glass_Sphere</Name>
+			<Type>DielectricSpecular</Type>
+			<Eta>1.5</Eta>
+			<TransmissionColor>1, 1, 1</TransmissionColor>
+		</Material>
+		<Material>
+			<Name>M_CookTorrance_Tile</Name>
+			<Type>CookTorrance</Type>
+			<Albedo>1, 1, 1</Albedo>
+			<AlbedoMap>Tiles133D_1K-PNG_Color.png</AlbedoMap>
+			<Roughness>1</Roughness>
+			<RoughnessMap>Tiles133D_1K-PNG_NormalDX.png</RoughnessMap>
+			<Metallic>0</Metallic>
+			<NormalMap>Tiles133D_1K-PNG_NormalDX.png</NormalMap>
+			<BumpScale>1</BumpScale>
+		</Material>
+		<Material>
+			<Name>M_CookTorrance_Ground</Name>
+			<Type>CookTorrance</Type>
+			<Albedo>1, 1, 1</Albedo>
+			<AlbedoMap>Bricks113A_1K-JPG_Color.jpg</AlbedoMap>
+			<Roughness>1</Roughness>
+			<RoughnessMap>Bricks113A_1K-JPG_Roughness.jpg</RoughnessMap>
+			<Metallic>0</Metallic>
+			<NormalMap>Bricks113A_1K-JPG_NormalDX.jpg</NormalMap>
+			<BumpScale>2</BumpScale>
+		</Material>
+		<Material>
+			<Name>M_CookTorrance_Ball1</Name>
+			<Type>CookTorrance</Type>
+			<Albedo>1, 1, 1</Albedo>
+			<AlbedoMap>Metal058C_1K-PNG_Color.png</AlbedoMap>
+			<Roughness>1</Roughness>
+			<RoughnessMap>Metal058C_1K-PNG_Roughness.png</RoughnessMap>
+			<Metallic>1</Metallic>
+			<MetallicMap>Metal058C_1K-PNG_Metalness.png</MetallicMap>
+			<NormalMap>Metal058C_1K-PNG_NormalDX.png</NormalMap>
+			<BumpScale>1</BumpScale>
+		</Material>
+		<Material>
+			<Name>M_CookTorrance_Ball2</Name>
+			<Type>CookTorrance</Type>
+			<Albedo>1, 1, 1</Albedo>
+			<AlbedoMap>WoodFloor069_1K-PNG_Color.png</AlbedoMap>
+			<Roughness>1</Roughness>
+			<RoughnessMap>WoodFloor069_1K-PNG_Roughness.png</RoughnessMap>
+			<Metallic>0</Metallic>
+			<NormalMap>WoodFloor069_1K-PNG_NormalDX.png</NormalMap>
+			<BumpScale>1</BumpScale>
+		</Material>
+    </Materials>
+
+	<SceneObjects>
+		<!-- Area Light -->
+		<SceneObject>
+			<Transform>
+				<Position>0, 1.499, 0</Position>
+				<Rotation>90, 0, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_Lambert_Gray</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-0.4, -0.3, 0, 0, 1</Vertex>
+					<Vertex>0.4, -0.3, 0, 1, 1</Vertex>
+					<Vertex>0.4, 0.3, 0, 1, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-0.4, -0.3, 0, 0, 1</Vertex>
+					<Vertex>0.4, 0.3, 0, 1, 0</Vertex>
+					<Vertex>-0.4, 0.3, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+			<Emissive>10, 10, 10</Emissive>
+		</SceneObject>
+		
+		<SceneObject>
+			<Transform>
+				<Position>-0.7, 0.3, 0</Position>
+				<Rotation>0, 0, 0</Rotation>
+				<Scale>1</Scale>
+			</Transform>
+			<Material>M_CookTorrance_Ball1</Material>
+			<Primitives>
+				<Sphere>
+					<Radius>0.3</Radius>
+				</Sphere>
+			</Primitives>
+		</SceneObject>
+
+		<SceneObject>
+			<Transform>
+				<Position>0, 0, -0.3</Position>
+				<Rotation>0, 0, 0</Rotation>
+				<Scale>0.7</Scale>
+			</Transform>
+			<Material>M_Lambert_Cyan</Material>
+			<Mesh>lucy.obj</Mesh>
+		</SceneObject>
+		
+		<SceneObject>
+			<Transform>
+				<Position>0.7, 0.4, -0.3</Position>
+				<Rotation>0, 25, 0</Rotation>
+				<Scale>0.6</Scale>
+			</Transform>
+			<Material>M_Metal_Sphere1</Material>
+			<Mesh>spot.obj</Mesh>
+		</SceneObject>
+
+		<!-- ground -->
+		<SceneObject>
+			<Transform>
+				<Position>0, 0, 0</Position>
+				<Rotation>-90, 0, 0</Rotation>
+				<Scale>2</Scale>
+			</Transform>
+			<Material>M_CookTorrance_Ground</Material>
+			<Primitives>
+				<Triangle>
+					<Vertex>-1, -1, 0, 0, 3</Vertex>
+					<Vertex>1, -1, 0, 3, 3</Vertex>
+					<Vertex>1, 1, 0, 3, 0</Vertex>
+				</Triangle>
+				<Triangle>
+					<Vertex>-1, -1, 0, 0, 3</Vertex>
+					<Vertex>1, 1, 0, 3, 0</Vertex>
+					<Vertex>-1, 1, 0, 0, 0</Vertex>
+				</Triangle>
+			</Primitives>
+		</SceneObject>
+
+	</SceneObjects>
+	
+	 <Lights>
+		 <EnvironmentLight>
+			 <EnvMap>DaySky.jpg</EnvMap>
+			 <Intensity>1, 1, 1</Intensity>
+		 </EnvironmentLight>
+	 </Lights>
+</Scene>
+
