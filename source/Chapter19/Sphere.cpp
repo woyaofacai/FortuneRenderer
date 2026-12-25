@@ -49,8 +49,8 @@ bool Sphere::Intersect(Ray ray, Intersection& isect) const
 	isect.shadingNormal = isect.normal;
 	isect.t = t;
 
-	float theta = std::acosf(n.z);
-	float phi = std::atan2f(p.y, p.x); // [-pi, pi]
+	float theta = std::acos(n.z);
+	float phi = std::atan2(p.y, p.x); // [-pi, pi]
 	if (phi < 0)
 		phi += 2 * PI; // (0, 2pi)
 

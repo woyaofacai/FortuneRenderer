@@ -11,7 +11,7 @@ Sphere::Sphere(SceneObject* pSceneObject, float R)
 
 bool Sphere::Intersect(Ray ray, Intersection& isect) const
 {
-	// ray×ªµ½ÇòÌåµÄ¾Ö²¿¿Õ¼ä£º
+	// ray×ªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¾Ö²ï¿½ï¿½Õ¼ä£º
 	Ray r = m_pSceneObject->GetWorldToObject() * ray;
 
 	float A = glm::dot(r.d, r.d);
@@ -41,15 +41,15 @@ bool Sphere::Intersect(Ray ray, Intersection& isect) const
 			return false;
 	}
 
-	Vector3f p = r.o + t * r.d; // ½»µãÎ»ÖÃ£¨¾Ö²¿¿Õ¼ä£©
-	Vector3f n = glm::normalize(p); // ½»µã·¨Ïß£¨¾Ö²¿¿Õ¼ä£©
+	Vector3f p = r.o + t * r.d; // ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã£ï¿½ï¿½Ö²ï¿½ï¿½Õ¼ä£©
+	Vector3f n = glm::normalize(p); // ï¿½ï¿½ï¿½ã·¨ï¿½ß£ï¿½ï¿½Ö²ï¿½ï¿½Õ¼ä£©
 
-	isect.position = Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(p, 1.0f)); // ½»µãÎ»ÖÃ£¨ÊÀ½ç¿Õ¼ä£©
-	isect.normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(n, 0.0f))); // ½»µã·¨Ïß£¨ÊÀ½ç¿Õ¼ä£©
+	isect.position = Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(p, 1.0f)); // ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ä£©
+	isect.normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(n, 0.0f))); // ï¿½ï¿½ï¿½ã·¨ï¿½ß£ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ä£©
 	isect.t = t;
 
-	float theta = std::acosf(n.z);
-	float phi = std::atan2f(p.y, p.x); // [-pi, pi]
+	float theta = std::acos(n.z);
+	float phi = std::atan2(p.y, p.x); // [-pi, pi]
 	if (phi < 0)
 		phi += 2 * PI; // (0, 2pi)
 
@@ -70,7 +70,7 @@ void Sphere::Sample(Vector3f& p, Vector3f& normal, float& pdf) const
 	normal = p;
 	p *= mRadius;
 
-	// ×ªµ½ÊÀ½ç¿Õ¼ä£º
+	// ×ªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ä£º
 	p = Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(p, 1.0f));
     normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(normal, 0.0f)));
     pdf = 1.0f / (4.0f * PI * mRadius * mRadius);

@@ -88,7 +88,7 @@ inline Matrix3x3 MakeCoordinateSystem(const Vector3f& w)
 	// u, v
 	Vector3f u(1.0f, 0.0f, 0.0f);
 
-	if (glm::dot(w, u) > 0.99f)
+	if (std::abs(glm::dot(w, u)) > 0.99f)
 	{
 		u = Vector3f(0.0f, 1.0f, 0.0f);
 	}

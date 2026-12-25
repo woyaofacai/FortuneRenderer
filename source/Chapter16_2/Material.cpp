@@ -64,7 +64,7 @@ Color ConductorSpecularMaterial::BRDF(const Intersection& isect, const Vector3f&
 		/ (mEta * mEta + k * k + 2.0f * mEta * cosTheta + cosTheta * cosTheta);
 	Color Fr = (r1 + r2) * 0.5f;
 
-	return Fr * mReflectionColor / std::max(fabs(cosTheta), 1e-4f);
+	return Fr * mReflectionColor / std::max(std::fabs(cosTheta), 1e-4f);
 }
 
 Color DielectricSpecularMaterial::BRDF(const Intersection& isect, const Vector3f& wo, const Vector3f& wi) const

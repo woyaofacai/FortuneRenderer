@@ -198,7 +198,7 @@ Color Renderer::GetRadiance(const Ray& ray, int depth, bool bPrevIsSpecular)
 
 		// todo:
 		Color Li = GetRadiance(r, depth + 1, pMaterial->IsSpecular());
-		Lo += btdf * Li * fabs(wt.z);
+		Lo += btdf * Li * std::fabs(wt.z);
 	}
 
 	return Lo * RewardFactor;

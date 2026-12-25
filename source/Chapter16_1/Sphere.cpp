@@ -47,8 +47,8 @@ bool Sphere::Intersect(Ray ray, Intersection& isect) const
 	isect.normal = glm::normalize(Vector3f(m_pSceneObject->GetObjectToWorld() * Vector4f(n, 0.0f))); // 交点法线（世界空间）
 	isect.t = t;
 
-	float theta = std::acosf(p.z / mRadius);
-	float phi = std::atan2f(p.y, p.x); // return [-pi, pi]
+	float theta = std::acos(p.z / mRadius);
+	float phi = std::atan2(p.y, p.x); // return [-pi, pi]
 	if (phi < 0)
 		phi += 2 * PI;
 
